@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-minimax",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "type": "module",
   "description": "Use your MiniMax Code account in BB threads through ACP.",
   "license": "MIT",
@@ -12,7 +12,8 @@
     "dist/*.meta.json",
     "skills",
     "PLUGIN_OVERVIEW.md",
-    "assets/models.png"
+    "assets/models.png",
+    "assets/minimax.svg"
   ],
   "engines": {
     "bb": ">=0.50.1",
@@ -22,7 +23,7 @@
     "name": "MiniMax Code",
     "description": "Start a thread with the MiniMax Code CLI on your agent host. Choose a model, review tool requests, and continue earlier sessions using your existing CLI account.",
     "branding": {
-      "icon": "Terminal"
+      "icon": "./assets/minimax.svg"
     },
     "server": "./server.ts",
     "host": "./host.ts",

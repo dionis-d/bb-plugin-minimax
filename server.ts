@@ -5,13 +5,13 @@ export default function registerMiniMax(bb: BbPluginApi) {
     instructionsFile: {
       type: "string",
       label: "Additional instructions file",
-      description: "Absolute path on the agent host. MCode appends this file to its system prompt when a session starts.",
+      description: "Give new sessions shared instructions. Enter the full path to a text file on the agent host, or leave blank.",
       default: "",
     },
     toolSearch: {
       type: "select",
       label: "MCP tool search",
-      description: "Enable or disable on-demand discovery of MCP tools for new MCode sessions.",
+      description: "Let new sessions look up tools from connected MCP servers as needed. Use MCode settings follows your CLI configuration.",
       options: ["inherit", "enabled", "disabled"],
       experimental_optionLabels: { inherit: "Use MCode settings", enabled: "Enabled", disabled: "Disabled" },
       default: "inherit",
@@ -32,7 +32,7 @@ export default function registerMiniMax(bb: BbPluginApi) {
     id: "minimax-code",
     family: "minimax",
     displayName: "MiniMax Code CLI",
-    icon: "Terminal",
+    icon: "./assets/minimax.svg",
     strings: {
       signInHint: "On the agent host, run mcode login --region global for a Global account or mcode login for a mainland China account.",
       expiredHint: "Sign in again with mcode login using your account region, then retry.",
