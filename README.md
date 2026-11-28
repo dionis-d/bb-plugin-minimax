@@ -33,7 +33,7 @@ BB asks MCode for the reasoning choices supported by the selected model and vari
 
 ## Plugin settings
 
-Both settings are optional and apply when a MiniMax session starts.
+Both settings are optional and apply when a MiniMax session starts. The configured model receives the contents of the additional instructions file. Keep credentials and private keys out of that file.
 
 ![MiniMax plugin settings showing the additional instructions file and MCP tool search controls](assets/screenshots/plugin-settings.png)
 

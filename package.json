@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-minimax",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "type": "module",
   "description": "Use your MiniMax Code account in BB threads through ACP.",
   "license": "MIT",
@@ -43,6 +43,7 @@
     "zod": "^4.6.5"
   },
   "devDependencies": {
+    "@types/node": "^24.19.4",
     "typescript": "~5.9.3"
   },
   "bbMarketplace": {

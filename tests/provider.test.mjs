@@ -2,6 +2,20 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { experimental_acpLaunchSpecSchema } from "@get-bb/plugin-sdk/provider-bridge/acp";
 import register from "../server.ts";
+import { windowsMcodePath } from "../host.ts";
+
+test("Windows launchers come from absolute host directories", () => {
+  const home = "C:\\Users\\tester";
+  const bin = "D:\\Program Files\\MCode";
+  const checked = [];
+  const command = windowsMcodePath(`.;bin;;C:relative;\\local;"${bin}"`, home, path => {
+    checked.push(path);
+    return path.endsWith(".cmd");
+  });
+  assert.equal(command, bin + "\\mcode.cmd");
+  assert.deepEqual(checked, [bin + "\\mcode.exe", command]);
+  assert.equal(windowsMcodePath("", home, () => false), home + "\\.minimax-code\\bin\\mcode.cmd");
+});
 
 test("thread and maintenance requests use the same MiniMax ACP launch", () => {
   let provider;
