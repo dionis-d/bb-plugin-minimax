@@ -22,11 +22,20 @@ Use your MiniMax Code account in BB threads. Stream replies, review tool request
 
 BB asks MCode for the reasoning choices supported by the selected model and variant. You can inspect the same catalog from a terminal with `bb provider models minimax-code`.
 
+![MiniMax model picker in BB with M3 selected](assets/screenshots/model-picker.png)
+
+<details>
+<summary>View the CLI model catalog</summary>
+
 ![BB showing four MiniMax model variants, with M3 thinking selected as the host default](assets/models.png)
+
+</details>
 
 ## Plugin settings
 
 Both settings are optional and apply when a MiniMax session starts.
+
+![MiniMax plugin settings showing the additional instructions file and MCP tool search controls](assets/screenshots/plugin-settings.png)
 
 | Setting | When to use it |
 | --- | --- |
