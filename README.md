@@ -9,7 +9,7 @@ Use your MiniMax Code account in a BB thread. The provider runs MCode on the thr
 3. Install the provider in BB.
 
    ```sh
-   bb plugin install "git:https://github.com/dionis-d/bb-plugin-minimax.git@^0.1.0"
+   bb plugin install "git:https://github.com/dionis-d/bb-plugin-minimax.git@~0.1.0"
    ```
 
 4. Open **New thread**, choose the agent host and **MiniMax Code CLI**, select a model, and send a message. Model calls use the account or provider configured in MCode.
