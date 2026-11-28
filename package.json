@@ -1,6 +1,6 @@
 {
   "name": "bb-plugin-minimax",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "type": "module",
   "description": "Use your MiniMax Code account in BB threads through ACP.",
   "license": "MIT",
@@ -10,7 +10,9 @@
     "host.ts",
     "dist/*.js",
     "dist/*.meta.json",
-    "skills"
+    "skills",
+    "PLUGIN_OVERVIEW.md",
+    "assets/models.png"
   ],
   "engines": {
     "bb": ">=0.50.1",
@@ -40,5 +42,17 @@
   },
   "devDependencies": {
     "typescript": "~5.9.3"
-  }
+  },
+  "bbMarketplace": {
+    "category": "agents-and-providers",
+    "screenshots": [
+      "./assets/models.png"
+    ]
+  },
+  "keywords": [
+    "bb-plugin",
+    "minimax",
+    "acp",
+    "coding-agent"
+  ]
 }

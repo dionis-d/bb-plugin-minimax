@@ -3,7 +3,7 @@ import { experimental_probeAcpAgent } from "@get-bb/plugin-sdk/provider-bridge/a
 import register from "../server.ts";
 
 let provider;
-register({ providers: { register(value) { provider = value; } } });
+register({ settings: { define() {} }, providers: { register(value) { provider = value; } } });
 const result = await experimental_probeAcpAgent({
   ...provider.experimental_bridgeOptions.acpLaunchSpec,
   cwd: process.cwd(),

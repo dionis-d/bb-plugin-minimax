@@ -8,7 +8,7 @@ import { experimental_providerBridge as bridge } from "../host.ts";
 import register from "../server.ts";
 
 let provider;
-register({ providers: { register(value) { provider = value; } } });
+register({ settings: { define() {} }, providers: { register(value) { provider = value; } } });
 const cwd = join(process.cwd(), "dist", "smoke-workspace");
 await mkdir(cwd, { recursive: true });
 const io = experimental_createBridgeJsonRpcTestHarness(line => bridge.handleLine(line));
@@ -60,6 +60,19 @@ async function checkReply(providerThreadId) {
 
 let session;
 try {
+  const model = process.env.MINIMAX_SMOKE_MODEL;
+  if (model) {
+    const catalog = await request("model/list", {
+      cwd, selectedModel: model, providerOptions: options.providerOptions,
+    });
+    const selected = catalog.models.find(entry => entry.id === model);
+    assert.equal(selected?.reasoningDiscovery, "known", "MCode must report reasoning for the selected model");
+    options.model = model;
+    if (selected.supportedReasoningEfforts.length) {
+      assert.ok(selected.supportedReasoningEfforts.some(option => option.reasoningEffort === selected.defaultReasoningEffort));
+      options.reasoningLevel = selected.defaultReasoningEffort;
+    }
+  }
   const start = await request("thread/start", params);
   session = start.providerThreadId;
   assert.ok(start.sessionRestorable);
