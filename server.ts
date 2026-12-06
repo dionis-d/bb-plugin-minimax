@@ -61,8 +61,11 @@ export default function registerMiniMax(bb: BbPluginApi) {
       supportsThreadRename: false,
       fork: "tip",
       permissionModes: ["accept-edits", "full"],
-      // The SDK requires a coarse capability even for ACP-native catalogs.
-      reasoningLevels: ["none"],
+      // The SDK requires a coarse capability even for ACP-native catalogs. BB
+      // validates a thread's reasoning level against this list when the thread is
+      // created, without consulting the model's discovered efforts, so list the
+      // standard levels the MCode catalog can report.
+      reasoningLevels: ["none", "low", "medium", "high", "xhigh", "max"],
     },
     reasoningLevels: [{ id: "default", label: "Model default" }],
     composerActions: [],
