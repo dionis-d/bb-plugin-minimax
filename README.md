@@ -63,3 +63,7 @@ bb plugin build
 ```
 
 With MCode installed, run `npm run smoke` to check the ACP connection. With a signed-in account, `node tests/session.mjs --prompt` sends one short model request and checks streaming, resume and fork. Use `bb plugin install .` to try a local checkout.
+
+## Contributors
+
+Thanks to Artsiom Marozau ([@MarozauArtsiom](https://github.com/MarozauArtsiom)) for fixing thread creation when a user selects a reasoning effort such as `high`. The fix shipped in v0.1.6. [PR #4](https://github.com/dionis-d/bb-plugin-minimax/pull/4)
