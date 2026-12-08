@@ -8,7 +8,7 @@ Use your MiniMax Code account in BB threads. Stream replies, review tool request
 
 ## Quick start
 
-1. Install [MiniMax Code](https://github.com/MiniMax-AI/minimax-code#quick-start) on the machine where the thread will run. Check that `mcode --version` works for the user running BB.
+1. Install [MiniMax Code](https://github.com/MiniMax-AI/minimax-code#quick-start) 0.8.3 or later on the machine where the thread will run. Check `mcode --version` as the user running BB. Run `mcode update` to update an older installation.
 2. Sign in on that machine. Run `mcode login --region global` for a Global account or `mcode login` for a mainland China account. BB uses the existing sign-in if you already use MCode.
 3. Install the provider.
 
@@ -20,7 +20,7 @@ Use your MiniMax Code account in BB threads. Stream replies, review tool request
 
 ## Models and reasoning
 
-BB asks MCode for the reasoning choices supported by the selected model and variant. You can inspect the same catalog from a terminal with `bb provider models minimax-code`.
+BB opens an ACP session using the host's active MCode account and reads its model catalog. Each entry carries the reasoning efforts for that model and variant. Models with fixed reasoning have no effort choices. Run `bb provider models minimax-code` to inspect your catalog.
 
 ![MiniMax model picker in BB with M3 selected](assets/screenshots/model-picker.png)
 
@@ -49,11 +49,11 @@ Both settings are optional and apply when a MiniMax session starts. The configur
 | BB cannot find MCode | Run `mcode --version` on the selected host. Restart the BB host after changing PATH. |
 | Sign-in or quota error | Open `mcode` on the host and run `/status` to check your account, region and available credits. |
 | A model is missing | Use `/provider` in MCode to inspect the active configuration, then reopen the BB model picker. |
-| MCode 0.8.0 reports `Invalid model reasoning` for M3.1 Flash | Choose **M3.1 Flash · thinking**. That variant completed a live turn on the tested Windows host. |
+| An older thread reports `Invalid model reasoning` or `Model selection is not advertised` | Run `mcode update` on the host. Reopen the picker and select the model again to replace the thread's legacy model ID. |
 
 ## Development
 
-Use Node.js 24.2 or later in the 24.x line and BB 0.50.1 or later.
+Use Node.js 24.2 or later in the 24.x line and BB 0.51.0 or later.
 
 ```sh
 npm ci

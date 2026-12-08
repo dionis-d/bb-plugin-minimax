@@ -62,15 +62,14 @@ let session;
 try {
   const model = process.env.MINIMAX_SMOKE_MODEL;
   if (model) {
-    const catalog = await request("model/list", {
-      cwd, selectedModel: model, providerOptions: options.providerOptions,
-    });
+    const catalog = await request("model/list", { cwd, providerOptions: options.providerOptions });
     const selected = catalog.models.find(entry => entry.id === model);
     assert.equal(selected?.reasoningDiscovery, "known", "MCode must report reasoning for the selected model");
     options.model = model;
     if (selected.supportedReasoningEfforts.length) {
       assert.ok(selected.supportedReasoningEfforts.some(option => option.reasoningEffort === selected.defaultReasoningEffort));
-      options.reasoningLevel = selected.defaultReasoningEffort;
+      options.reasoningLevel = process.env.MINIMAX_SMOKE_EFFORT ?? selected.defaultReasoningEffort;
+      assert.ok(selected.supportedReasoningEfforts.some(option => option.reasoningEffort === options.reasoningLevel));
     }
   }
   const start = await request("thread/start", params);

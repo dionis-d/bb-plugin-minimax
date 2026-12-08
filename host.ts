@@ -1,7 +1,52 @@
 import { statSync } from "node:fs";
 import { homedir } from "node:os";
 import { win32 } from "node:path";
-import { experimental_acpProviderBridge as bridge } from "@get-bb/plugin-sdk/provider-bridge/acp";
+import type { AvailableModel } from "@get-bb/plugin-sdk/provider-bridge";
+import {
+  experimental_acpProviderBridge as bridge,
+  experimental_registerAcpDialect,
+} from "@get-bb/plugin-sdk/provider-bridge/acp";
+import { z } from "zod";
+
+const modelEntry = z.object({
+  modelId: z.string(),
+  _meta: z.object({
+    "minimax-code/model": z.object({
+      thinking: z.object({
+        effortOptions: z.array(z.string().min(1)).optional(),
+        defaultEffort: z.string().optional(),
+      }).optional(),
+    }),
+  }),
+});
+
+type ModelSupport = Pick<AvailableModel, "reasoningDiscovery" | "supportedReasoningEfforts" | "defaultReasoningEffort"> & {
+  supportedServiceTiers: NonNullable<AvailableModel["supportedServiceTiers"]>;
+};
+
+export function miniMaxModelSupport(models: unknown) {
+  const catalog = z.object({ availableModels: z.array(z.unknown()) }).safeParse(models);
+  if (!catalog.success) {
+    throw new Error("MiniMax Code 0.8.3 or later is required for account model discovery. Run mcode update on the agent host and reopen the model picker.");
+  }
+  const support = new Map<string, ModelSupport>();
+  for (const entry of catalog.data.availableModels) {
+    const parsed = modelEntry.safeParse(entry);
+    if (!parsed.success) continue; // The bridge can query the selected model's live config options.
+    const { thinking } = parsed.data._meta["minimax-code/model"];
+    const efforts = [...new Set(thinking?.effortOptions)];
+    const defaultEffort = thinking?.defaultEffort;
+    support.set(parsed.data.modelId, {
+      reasoningDiscovery: "known",
+      supportedReasoningEfforts: efforts.map(value => ({ reasoningEffort: value, description: value })),
+      defaultReasoningEffort: defaultEffort && efforts.includes(defaultEffort) ? defaultEffort : efforts[0] ?? "default",
+      supportedServiceTiers: [],
+    });
+  }
+  return support;
+}
+
+experimental_registerAcpDialect({ id: "minimax-code", modelSupportFromSessionModels: miniMaxModelSupport });
 
 export function windowsMcodePath(searchPath: string, home: string, isFile: (path: string) => boolean) {
   const installerBin = win32.join(home, ".minimax-code", "bin");
