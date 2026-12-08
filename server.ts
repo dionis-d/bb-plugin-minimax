@@ -18,8 +18,7 @@ export default function registerMiniMax(bb: BbPluginApi) {
     },
   });
   const bridgeOptions = {
-    acpDialect: "acp",
-    parameterizedModelPicker: true,
+    acpDialect: "minimax-code",
     acpLaunchSpec: {
       displayName: "MiniMax Code CLI",
       command: "mcode",
